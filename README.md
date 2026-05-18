@@ -50,11 +50,33 @@ This demo:
   - `demos/` runnable scripts
 - `notes/` short markdown notes you can expand as you learn
 
+## Training (real, not toy)
+
+There is a small-but-real training harness that lets you compare:
+- a local-window Transformer baseline (no fast weights), vs
+- the same model augmented with a **fast-weights / test-time-training (TTT)** module updated online in **chunks**.
+
+Run (example):
+
+```bash
+python -m ttt_lab.train --out runs/wikitext2_ttt --max-steps 2000 --batch-size 16 --block-size 256 --window 256 --ttt-chunk 256 --ttt-lr 0.25 --ttt-objective dot
+```
+
+Baseline (no fast weights):
+
+```bash
+python -m ttt_lab.train --out runs/wikitext2_base --max-steps 2000 --batch-size 16 --block-size 256 --window 256 --no-fast-weights
+```
+
+Notes:
+- This uses **WikiText-2** via HuggingFace `datasets` and a GPT-2 tokenizer.
+- You can sweep `--window` and `--ttt-chunk` to explore the local-vs-memory tradeoff.
+
 ## Next steps (suggested)
 
-1. Add a **chunked** updater (update W every B tokens) and compare to per-token.
-2. Add a tiny **language modeling** toy task (character-level) and measure per-position loss curves.
-3. Add an MLP fast-weight module (3-layer GLU style) and compare to linear.
+1. Add per-position loss curves ("does loss keep dropping with position?")
+2. Swap the fast-weight module from linear `W` to an MLP (3-layer GLU) + better optimizers.
+3. Add a retrieval benchmark (e.g. ruler-style synthetic) for controlled evaluation.
 
 ---
 
