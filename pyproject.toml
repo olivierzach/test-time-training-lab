@@ -1,0 +1,17 @@
+[project]
+name = "test-time-training-lab"
+version = "0.1.0"
+description = "Learning repo for test-time training / fast weights ideas."
+requires-python = ">=3.10"
+
+dependencies = [
+  "torch>=2.2",
+  "numpy>=1.26",
+  "rich>=13.7",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
